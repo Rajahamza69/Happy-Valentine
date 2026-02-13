@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Forever Valentine</title>
+    <style>
+        :root {
+            --maroon-dark: #2a0000;
+            --maroon-mid: #4a0000;
+            --gold: #d4af37;
+            --gold-glow: rgba(212, 175, 55, 0.4);
+            --cream: #fff5f5;
+        }
+
+        body, html {
+            margin: 0; padding: 0; height: 100%;
+            font-family: 'optima', 'Georgia', serif;
+            overflow: hidden;
+            background: radial-gradient(circle at center, var(--maroon-mid), var(--maroon-dark));
+        }
+
+        /* --- Sophisticated Loader --- */
+        #loader {
+            position: fixed; width: 100%; height: 100%;
+            background: var(--maroon-dark);
+            display: flex; flex-direction: column;
+            justify-content: center; align-items: center;
+            z-index: 9999; transition: opacity 1.5s ease;
+        }
+
+        .heart-loader {
+            width: 50px; height: 50px;
+            background-color: var(--gold);
+            transform: rotate(45deg);
+            animation: beat 1s infinite;
+            box-shadow: 0 0 20px var(--gold-glow);
+        }
+        .heart-loader:before, .heart-loader:after {
+            content: ""; width: 50px; height: 50px;
+            background-color: var(--gold); border-radius: 50%;
+            position: absolute;
+        }
+        .heart-loader:before { left: -25px; }
+        .heart-loader:after { top: -25px; }
+
+        @keyframes beat {
+            0%, 100% { transform: rotate(45deg) scale(1); }
+            50% { transform: rotate(45deg) scale(1.1); }
+        }
+
+        /* --- Floating Particles --- */
+        .bg-hearts { position: absolute; width: 100%; height: 100%; z-index: 1; }
+        .heart-particle {
+            position: absolute; color: rgba(212, 175, 55, 0.3);
+            animation: floatUp var(--duration) linear infinite; bottom: -10%;
+            pointer-events: none;
+        }
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+            20% { opacity: 0.6; }
+            100% { transform: translateY(-120vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* --- Content Card --- */
+        .container {
+            position: relative; z-index: 10;
+            display: flex; justify-content: center; align-items: center;
+            height: 100vh;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            padding: 40px; border-radius: 40px;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+            max-width: 380px; text-align: center;
+            opacity: 0; animation: fadeIn 2.5s forwards 2s;
+        }
+
+        @keyframes fadeIn { to { opacity: 1; } }
+
+        .photo-frame {
+            width: 160px; height: 160px;
+            margin: 0 auto 25px;
+            border-radius: 50%;
+            border: 2px solid var(--gold);
+            padding: 5px; overflow: hidden;
+            box-shadow: 0 0 15px var(--gold-glow);
+        }
+
+        .photo-frame img {
+            width: 100%; height: 100%;
+            object-fit: cover; border-radius: 50%;
+        }
+
+        h1 { color: var(--gold); font-size: 2.2rem; margin-bottom: 10px; letter-spacing: 1px; }
+        
+        .typewriter {
+            color: var(--cream); font-size: 1.15rem; line-height: 1.7;
+            min-height: 100px; font-style: italic;
+        }
+
+        .btn-surprise {
+            margin-top: 25px; background: transparent;
+            color: var(--gold); border: 2px solid var(--gold);
+            padding: 12px 35px; border-radius: 30px;
+            font-weight: bold; cursor: pointer;
+            transition: all 0.3s; text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .btn-surprise:hover {
+            background: var(--gold); color: var(--maroon-dark);
+            box-shadow: 0 0 20px var(--gold-glow);
+        }
+    </style>
+</head>
+<body>
+
+    <div id="loader">
+        <div class="heart-loader"></div>
+        <p style="margin-top: 40px; color: var(--gold); letter-spacing: 4px; font-size: 0.7rem;">To my eternity</p>
+    </div>
+
+    <div class="bg-hearts" id="scene"></div>
+
+    <div class="container">
+        <div class="card">
+            <div class="photo-frame">
+                <img src="Wife.jpg" alt="My Beautiful Wife">
+            </div>
+            <h1>To My Only One</h1>
+            <div class="typewriter" id="typewriter"></div>
+            <button class="btn-surprise" onclick="finalSurprise()">The Surprise</button>
+        </div>
+    </div>
+
+    <script>
+        // Smooth Loading
+        window.onload = () => {
+            setTimeout(() => {
+                document.getElementById('loader').style.opacity = '0';
+                setTimeout(() => {
+                    document.getElementById('loader').style.display = 'none';
+                    startTypewriter();
+                }, 1000);
+            }, 2500);
+        };
+
+        // Floating Hearts Background
+        const scene = document.getElementById('scene');
+        const items = ['❤️', '✨', '🌹', '🥂'];
+        function createParticle() {
+            const p = document.createElement('div');
+            p.className = 'heart-particle';
+            p.innerHTML = items[Math.floor(Math.random() * items.length)];
+            p.style.left = Math.random() * 100 + 'vw';
+            p.style.setProperty('--duration', (Math.random() * 6 + 6) + 's');
+            p.style.fontSize = (Math.random() * 20 + 10) + 'px';
+            scene.appendChild(p);
+            setTimeout(() => p.remove(), 10000);
+        }
+        setInterval(createParticle, 450);
+
+        // Typewriter Effect
+        const text = "Every day with you feels lively. You are the light of my eyes, the gold in my heart, and my forever Valentine. I adore you endlessly. Everyday with you is a valentine day.";
+        function startTypewriter() {
+            let i = 0;
+            const elem = document.getElementById('typewriter');
+            function type() {
+                if (i < text.length) {
+                    elem.innerHTML += text.charAt(i);
+                    i++;
+                    setTimeout(type, 60);
+                }
+            }
+            type();
+        }
+
+        // Final Celebration
+        function finalSurprise() {
+            for(let i=0; i<60; i++) {
+                setTimeout(createParticle, i * 40);
+            }
+            const btn = document.querySelector('.btn-surprise');
+            btn.innerText = "I LOVE YOU Yusra";
+            btn.style.background = "#fff";
+            btn.style.color = "#000";
+        }
+    </script>
+</body>
+</html>
